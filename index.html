@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INVESTIQ | Intelligence Terminal</title>
+<title>INVESTIQ | Market Intelligence</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -25,6 +25,7 @@ aside{
  position:fixed;
  width:230px;
  height:100vh;
+ overflow-y:auto;
  padding:28px 20px;
  background:#101114;
  border-right:1px solid var(--border);
@@ -39,7 +40,7 @@ aside{
  color:var(--muted);
  font-size:10px;
  letter-spacing:2px;
- margin:10px 0 40px;
+ margin:10px 0 35px;
 }
 nav a{
  display:block;
@@ -62,18 +63,13 @@ header{
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:15px;
  flex-wrap:wrap;
+ gap:15px;
 }
-h1{
- font-size:34px;
- margin-bottom:8px;
-}
+h1{font-size:34px;margin-bottom:8px}
 h2{font-size:21px}
 p{color:var(--muted);line-height:1.6}
 .gold{color:var(--gold)}
-.green{color:#39d99a}
-.red{color:#ff6677}
 .status{
  color:var(--gold);
  border:1px solid #66572c;
@@ -81,32 +77,19 @@ p{color:var(--muted);line-height:1.6}
  border-radius:20px;
  font-size:12px;
 }
-.cards{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
- gap:16px;
-}
-.card,.panel{
+.panel{
  background:var(--panel);
  border:1px solid var(--border);
  border-radius:14px;
- padding:22px;
+ padding:20px;
+ margin-top:22px;
+ min-width:0;
 }
-.card:hover{border-color:var(--gold)}
-.card p{margin:8px 0}
-.price{
- font-size:26px;
- font-weight:bold;
- margin:14px 0;
+.modules{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:16px;
 }
-.panel{margin-top:22px}
-.panel-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
-}
-.chart{width:100%;height:auto}
 button{
  background:var(--gold);
  color:#090a0c;
@@ -116,21 +99,15 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
-table{
- width:100%;
- border-collapse:collapse;
- text-align:left;
+.chart-box{height:540px}
+.market-box{height:450px}
+.tradingview-widget-copyright{
+ font-size:12px;
+ text-align:center;
+ padding:5px;
 }
-td,th{
- padding:15px 8px;
- border-bottom:1px solid var(--border);
-}
-th{color:var(--muted);font-size:12px}
-.table-wrap{overflow-x:auto}
-.modules{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:16px;
+.tradingview-widget-copyright a{
+ color:var(--gold);
 }
 footer{
  padding:35px 0;
@@ -146,13 +123,12 @@ footer{
  padding:20px;
  }
  .subtitle{margin-bottom:20px}
- nav{
- display:flex;
- overflow-x:auto;
- }
+ nav{display:flex;overflow-x:auto}
  nav a{white-space:nowrap}
- main{margin-left:0;padding:18px}
+ main{margin-left:0;padding:15px}
  h1{font-size:27px}
+ .chart-box{height:450px}
+ .panel{padding:12px}
 }
 </style>
 </head>
@@ -164,6 +140,7 @@ footer{
  <nav>
   <a href="#dashboard">◈ Dashboard</a>
   <a href="#markets">↗ Märkte</a>
+  <a href="#chart">Kursanalyse</a>
   <a href="#stocks">Aktien</a>
   <a href="#etfs">ETFs</a>
   <a href="#crypto">Krypto</a>
@@ -181,112 +158,215 @@ footer{
   <h1>Market <span class="gold">Intelligence</span></h1>
   <p>Dein persönliches Investment-Terminal</p>
  </div>
- <div class="status">● DEMO VERSION 2.0</div>
+ <div class="status">● VERSION 3.0</div>
 </header>
 
-<h2 id="markets">Global Markets</h2>
-<p>Alle Kurse und Kursverläufe sind Beispieldaten.</p>
+<section class="panel" id="markets">
+ <h2>Global Markets</h2>
+ <p>Marktdaten von TradingView.
+ Je nach Börse können Kurse verzögert sein.</p>
 
-<div class="cards">
- <div class="card">
-  <p>S&P 500</p>
-  <div class="price">6.250</div>
-  <span class="green">↗ +1,24 %</span>
- </div>
- <div class="card">
-  <p>DAX</p>
-  <div class="price">24.150</div>
-  <span class="green">↗ +0,82 %</span>
- </div>
- <div class="card">
-  <p>Bitcoin</p>
-  <div class="price">$98.450</div>
-  <span class="red">↘ -0,45 %</span>
- </div>
- <div class="card">
-  <p>Gold</p>
-  <div class="price">$3.350</div>
-  <span class="green">↗ +0,65 %</span>
- </div>
-</div>
-
-<section class="panel">
- <div class="panel-header">
-  <div>
-   <h2>Market Performance</h2>
-   <p>S&P 500 · Beispielverlauf</p>
+ <div class="tradingview-widget-container">
+  <div class="tradingview-widget-container__widget"></div>
+  <div class="tradingview-widget-copyright">
+   <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Marktdaten von TradingView</a>
   </div>
-  <span class="green">+1,24 %</span>
+  <script type="text/javascript"
+   src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"
+   async>
+  {
+   "symbols":[
+    {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+    {"proName":"XETR:DAX","title":"DAX"},
+    {"proName":"NASDAQ:AAPL","title":"Apple"},
+    {"proName":"NASDAQ:NVDA","title":"NVIDIA"},
+    {"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
+    {"proName":"OANDA:XAUUSD","title":"Gold"},
+    {"proName":"FX:EURUSD","title":"EUR/USD"}
+   ],
+   "showSymbolLogo":true,
+   "isTransparent":true,
+   "displayMode":"adaptive",
+   "colorTheme":"dark",
+   "locale":"de_DE"
+  }
+  </script>
  </div>
+</section>
 
- <svg class="chart" viewBox="0 0 800 300">
-  <defs>
-   <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#d4af37" stop-opacity=".25"/>
-    <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-   </linearGradient>
-  </defs>
-  <g stroke="#292b30">
-   <line x1="0" y1="50" x2="800" y2="50"/>
-   <line x1="0" y1="100" x2="800" y2="100"/>
-   <line x1="0" y1="150" x2="800" y2="150"/>
-   <line x1="0" y1="200" x2="800" y2="200"/>
-   <line x1="0" y1="250" x2="800" y2="250"/>
-  </g>
-  <polygon
-   points="0,250 50,230 100,245 150,190 200,210 250,160 300,180 350,125 400,150 450,95 500,115 550,65 600,85 650,40 700,60 750,25 800,15 800,300 0,300"
-   fill="url(#gradient)"/>
-  <polyline
-   points="0,250 50,230 100,245 150,190 200,210 250,160 300,180 350,125 400,150 450,95 500,115 550,65 600,85 650,40 700,60 750,25 800,15"
-   fill="none"
-   stroke="#d4af37"
-   stroke-width="3"
-   stroke-linejoin="round"/>
- </svg>
+<section class="panel" id="chart">
+ <h2 class="gold">Interaktive Kursanalyse</h2>
+ <p>Suche nach Wertpapieren und ändere den Zeitraum direkt im Diagramm.</p>
+
+ <div class="chart-box">
+  <div class="tradingview-widget-container" style="height:100%;width:100%">
+   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+   <div class="tradingview-widget-copyright">
+    <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Charts von TradingView</a>
+   </div>
+   <script type="text/javascript"
+    src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"
+    async>
+   {
+    "autosize":true,
+    "symbol":"NASDAQ:NVDA",
+    "interval":"D",
+    "timezone":"Europe/Berlin",
+    "theme":"dark",
+    "style":"1",
+    "locale":"de_DE",
+    "allow_symbol_change":true,
+    "hide_side_toolbar":false,
+    "calendar":false,
+    "support_host":"https://www.tradingview.com"
+   }
+   </script>
+  </div>
+ </div>
 </section>
 
 <section class="panel" id="stocks">
  <h2>Aktien Watchlist</h2>
- <div class="table-wrap">
- <table>
-  <tr><th>Unternehmen</th><th>Symbol</th><th>Demo-Kurs</th><th>Änderung</th></tr>
-  <tr><td>Apple</td><td>AAPL</td><td>$230,50</td><td class="green">+1,20 %</td></tr>
-  <tr><td>NVIDIA</td><td>NVDA</td><td>$145,80</td><td class="green">+2,45 %</td></tr>
-  <tr><td>Microsoft</td><td>MSFT</td><td>$450,20</td><td class="green">+0,85 %</td></tr>
-  <tr><td>Tesla</td><td>TSLA</td><td>$280,10</td><td class="red">-1,30 %</td></tr>
-  <tr><td>Amazon</td><td>AMZN</td><td>$210,40</td><td class="green">+0,65 %</td></tr>
- </table>
+
+ <div class="market-box">
+  <div class="tradingview-widget-container" style="height:100%;width:100%">
+   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+   <div class="tradingview-widget-copyright">
+    <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Kurse von TradingView</a>
+   </div>
+   <script type="text/javascript"
+    src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"
+    async>
+   {
+    "width":"100%",
+    "height":"100%",
+    "symbolsGroups":[
+     {
+      "name":"Technologie",
+      "symbols":[
+       {"name":"NASDAQ:AAPL","displayName":"Apple"},
+       {"name":"NASDAQ:NVDA","displayName":"NVIDIA"},
+       {"name":"NASDAQ:MSFT","displayName":"Microsoft"},
+       {"name":"NASDAQ:TSLA","displayName":"Tesla"},
+       {"name":"NASDAQ:AMZN","displayName":"Amazon"},
+       {"name":"NASDAQ:GOOGL","displayName":"Alphabet"}
+      ]
+     }
+    ],
+    "showSymbolLogo":true,
+    "isTransparent":true,
+    "colorTheme":"dark",
+    "locale":"de_DE"
+   }
+   </script>
+  </div>
  </div>
 </section>
 
 <div class="modules">
- <section class="panel" id="etfs">
-  <h2>ETF Center</h2>
-  <p>MSCI World</p>
-  <p>S&P 500</p>
-  <p>FTSE All-World</p>
-  <span class="gold">Marktübersicht</span>
- </section>
- <section class="panel" id="crypto">
-  <h2>Crypto Center</h2>
-  <p>Bitcoin · BTC</p>
-  <p>Ethereum · ETH</p>
-  <p>Solana · SOL</p>
-  <span class="gold">Marktübersicht</span>
- </section>
- <section class="panel" id="commodities">
-  <h2>Rohstoffe</h2>
-  <p>Gold</p>
-  <p>Silber</p>
-  <p>Brent Öl</p>
-  <span class="gold">Marktübersicht</span>
- </section>
+
+<section class="panel" id="etfs">
+ <h2 class="gold">ETF Center</h2>
+ <div class="market-box">
+  <div class="tradingview-widget-container" style="height:100%">
+   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px)"></div>
+   <div class="tradingview-widget-copyright">
+    <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>
+   </div>
+   <script type="text/javascript"
+    src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"
+    async>
+   {
+    "width":"100%",
+    "height":"100%",
+    "symbolsGroups":[{
+     "name":"ETFs",
+     "symbols":[
+      {"name":"XETR:EUNL","displayName":"MSCI World"},
+      {"name":"XETR:VWCE","displayName":"FTSE All-World"},
+      {"name":"XETR:SXR8","displayName":"S&P 500"}
+     ]
+    }],
+    "colorTheme":"dark",
+    "isTransparent":true,
+    "showSymbolLogo":true,
+    "locale":"de_DE"
+   }
+   </script>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="crypto">
+ <h2 class="gold">Crypto Center</h2>
+ <div class="market-box">
+  <div class="tradingview-widget-container" style="height:100%">
+   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px)"></div>
+   <div class="tradingview-widget-copyright">
+    <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>
+   </div>
+   <script type="text/javascript"
+    src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"
+    async>
+   {
+    "width":"100%",
+    "height":"100%",
+    "symbolsGroups":[{
+     "name":"Kryptowährungen",
+     "symbols":[
+      {"name":"BITSTAMP:BTCUSD","displayName":"Bitcoin"},
+      {"name":"BITSTAMP:ETHUSD","displayName":"Ethereum"},
+      {"name":"COINBASE:SOLUSD","displayName":"Solana"}
+     ]
+    }],
+    "colorTheme":"dark",
+    "isTransparent":true,
+    "showSymbolLogo":true,
+    "locale":"de_DE"
+   }
+   </script>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="commodities">
+ <h2 class="gold">Rohstoffe</h2>
+ <div class="market-box">
+  <div class="tradingview-widget-container" style="height:100%">
+   <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px)"></div>
+   <div class="tradingview-widget-copyright">
+    <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>
+   </div>
+   <script type="text/javascript"
+    src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js"
+    async>
+   {
+    "width":"100%",
+    "height":"100%",
+    "symbolsGroups":[{
+     "name":"Rohstoffe",
+     "symbols":[
+      {"name":"OANDA:XAUUSD","displayName":"Gold"},
+      {"name":"OANDA:XAGUSD","displayName":"Silber"},
+      {"name":"TVC:UKOIL","displayName":"Brent Öl"}
+     ]
+    }],
+    "colorTheme":"dark",
+    "isTransparent":true,
+    "showSymbolLogo":true,
+    "locale":"de_DE"
+   }
+   </script>
+  </div>
+ </div>
+</section>
+
 </div>
 
 <section class="panel" id="ai">
  <h2 class="gold">✦ AI Investment Intelligence</h2>
- <p>Geplante KI-gestützte Marktanalysen, Risikobewertungen und Investment-Recherche.</p>
- <button onclick="alert('Die KI-Funktion befindet sich in Entwicklung.')">
+ <p>Geplante KI-Marktanalysen, Risikobewertungen und Investment-Recherche.</p>
+ <button onclick="alert('KI-Anbindung befindet sich in Entwicklung.')">
   KI-Analyse starten
  </button>
 </section>
@@ -294,14 +374,15 @@ footer{
 <div class="modules">
  <section class="panel" id="portfolio">
   <h2>Mein Portfolio</h2>
-  <p>Verwalte zukünftig deine Investments und analysiere deine Performance.</p>
+  <p>Geplante persönliche Investmentverwaltung.</p>
   <button onclick="alert('Portfolio-Funktion folgt.')">
    Portfolio erstellen
   </button>
  </section>
+
  <section class="panel" id="tax">
   <h2>Tax Intelligence</h2>
-  <p>Geplante Steuerübersicht für Aktien, ETFs und Kryptowährungen.</p>
+  <p>Geplante Steuerberechnungen für deine Investments.</p>
   <button onclick="alert('Steuerrechner folgt.')">
    Steuer berechnen
   </button>
@@ -310,8 +391,8 @@ footer{
 
 <footer>
  <span class="gold">INVESTIQ</span><br>
- Investment Intelligence · Version 2.0<br>
- Demo-Daten · Keine Anlageberatung
+ Investment Intelligence · Version 3.0<br>
+ Marktdaten von TradingView · Keine Anlageberatung
 </footer>
 
 </main>
