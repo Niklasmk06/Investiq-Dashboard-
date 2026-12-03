@@ -1,0 +1,569 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INVESTIQ 5.4</title><style>*{box-sizing:border-box}body{margin:0;background:#090a0c;color:#eee;font:16px Arial,sans-serif}aside{position:fixed;width:220px;height:100vh;background:#111216;padding:24px;border-right:1px solid #303036}h1,h2,strong{color:#d4af37}nav a{display:block;color:#ddd;padding:12px;text-decoration:none}main{margin-left:220px;padding:24px;max-width:1600px}section{background:#15161a;border:1px solid #303036;border-radius:14px;padding:20px;margin:20px 0}input,button,select{font:inherit;padding:10px;border-radius:7px;border:1px solid #444;margin:4px;background:#222;color:#eee;max-width:100%}button{background:#d4af37;color:#111;cursor:pointer}label{display:inline-block}small,p{color:#aaa}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{padding:16px;background:#202126;border-radius:8px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #333;white-space:nowrap}a{color:#d4af37}@media(max-width:850px){aside{position:static;width:100%;height:auto}nav{display:flex;overflow:auto}nav a{white-space:nowrap}main{margin:0;padding:12px}section{padding:12px}}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:.035em}aside h1{letter-spacing:.16em;font-size:28px}aside{overflow:auto}section{background:linear-gradient(145deg,#191a1e,#111216);border-color:#393329}nav a:hover{background:#29251d;color:#e5c76c;border-radius:8px}button{font-weight:600}#chartWidget{width:100%;min-width:0}#chart:fullscreen{background:#0b0c0f;padding:12px;overflow:auto}#chart:fullscreen #chartWidget{height:calc(100vh - 180px)}.world{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}.world canvas{width:100%;height:360px;touch-action:pan-y;cursor:grab}.world button{display:block;width:100%;text-align:left;background:#1c1e23;color:#f2d383;border-color:#494035}.info{padding:12px;border-left:2px solid #d4af37;background:#1c1d21}.taxgraphic{width:100%;height:auto;border-radius:8px}tv-market-overview{display:block;min-height:500px;width:100%}.tradingview-widget-copyright{text-align:center;font-size:12px}.charttools{display:flex;flex-wrap:wrap;gap:4px}@media(max-width:850px){.world{grid-template-columns:1fr}.world canvas{height:300px}h1{font-size:27px}}
+.watch-card{background:#101216;border:1px solid #494035;border-radius:12px;padding:12px;margin:12px 0}.watch-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.watch-actions button{background:#24211a;color:#e5c76c}.watch-actions button:last-child{background:transparent;color:#aaa}.watch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.watch-card small{display:block}.academy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.lesson{background:#101216;border:1px solid #494035;border-radius:12px;padding:16px}.lesson h3{color:#e5c76c;margin-top:0}.lesson summary{cursor:pointer;color:#e5c76c;padding:8px 0}.lesson p{color:#ccc}.lesson label{display:block;margin:8px 0}.lesson input[type=checkbox]{accent-color:#d4af37}.lesson textarea{width:100%;min-height:100px;background:#222;color:#eee;border:1px solid #444;border-radius:8px;padding:10px;font:inherit}.eyebrow{color:#d4af37;letter-spacing:.14em;font-size:12px}.academy-grid ul{padding-left:20px}#overview #quotes{width:100%}#mindset .academy-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}#mindset .lesson{padding:22px;line-height:1.6}#mindset textarea{min-height:220px}#mindset .lesson h3{line-height:1.3}#paper-trading .paper-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:16px 0}#paper-trading .paper-form[hidden]{display:none}#paper-trading .paper-form label{display:grid;min-width:0}#paper-trading .paper-form input{width:140px}#paper-trading h3{margin-top:24px}#paperStatus:empty{display:none}#paperChart{height:470px;min-width:0}#paperChart .tradingview-widget-container,#paperChart .tradingview-widget-container__widget{height:100%;width:100%}#paperChartStatus:empty{display:none}@media(max-width:600px){#paperChart{height:360px}}</style><style>
+.site-header{position:sticky;top:0;z-index:10;background:#111216;border-bottom:1px solid #494035}
+.site-header-inner{max-width:1600px;margin:auto;padding:14px clamp(14px,3vw,38px) 0}
+.site-brand{display:inline-flex;align-items:baseline;gap:12px;text-decoration:none}
+.site-brand strong{letter-spacing:.045em;font-size:1.55rem}
+.site-brand small{color:#c3b9a2;font-size:.73rem;letter-spacing:.08em}
+.site-header nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 0 10px}
+.site-header nav a{white-space:nowrap;padding:9px 10px;border-radius:7px;line-height:1.15;font-size:.9rem}
+.site-header nav a:hover,.site-header nav a[aria-current="page"]{background:#2c2618;color:#ffe09a}
+.site-header nav a[aria-current="page"]{box-shadow:inset 0 -2px #d4af37}
+main{width:100%;margin:0 auto;padding:24px clamp(14px,3vw,38px)}
+main>[hidden]{display:none!important}
+.home-title h1{margin-top:0}
+.world canvas{display:block;height:440px;border:1px solid #3e3524;border-radius:12px;background:radial-gradient(ellipse at 42% 48%,#232636,#0e1118 74%)}
+.world canvas:focus-visible,.site-header a:focus-visible,.featured-stocks a:focus-visible{outline:2px solid #ffe09a;outline-offset:3px}
+.featured-stocks{margin:20px 0}
+.stock-links{display:flex;gap:8px;flex-wrap:wrap}
+.stock-links a{padding:9px 12px;border:1px solid #494035;border-radius:8px;background:#1c1e23;text-decoration:none}
+.stock-links a:hover{border-color:#d4af37}
+.stock-links small{color:#c4b998;margin-left:6px;white-space:nowrap}
+@media(max-width:850px){.site-header nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-color:#77603d #15161a}.world canvas{height:350px}.site-brand{gap:8px}}
+@media(max-width:430px){.site-brand small{font-size:.64rem}.world canvas{height:305px}}
+</style><style>
+#home{margin:0 auto;max-width:980px;padding:0;border:0;background:transparent}
+.home-intro{max-width:660px;margin:0 auto 18px;text-align:center}
+.home-intro h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12}
+.home-intro p{margin:0;color:#d0c8b9;line-height:1.5}
+.home-globe canvas{display:block;width:100%;height:clamp(260px,49svh,445px);touch-action:pan-y;cursor:grab;border:1px solid #494035;border-radius:12px;background:radial-gradient(ellipse at 42% 48%,#232636,#0e1118 74%)}
+.home-globe canvas:focus-visible{outline:2px solid #ffe09a;outline-offset:3px}
+.globe-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.globe-controls button{margin:0;background:#1c1e23;color:#f2d383;border-color:#494035}
+@media(max-width:600px){main{padding-top:17px}.home-intro{margin-bottom:13px}.home-globe canvas{height:clamp(215px,43svh,340px)}}
+</style><style>
+.chart-selection:empty{display:none}
+.stock-links button{margin:0;background:#1c1e23;color:#f2d383;border-color:#494035}
+html.home-view,html.home-view body{height:100%;overflow:hidden}
+html.home-view body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh}
+html.home-view main{min-height:0;padding-block:clamp(8px,2.4vh,24px)}
+#home{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.home-globe{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.home-globe canvas{height:100%;min-height:0}
+@media(max-height:500px){
+  html.home-view main{padding-block:6px}
+  .home-intro{margin-bottom:5px}
+  .home-intro h1{font-size:1.35rem;margin-bottom:3px}
+  .home-intro p{font-size:.875rem;line-height:1.25}
+  .globe-controls{margin-top:4px}
+}
+</style><style>
+.home-globe canvas{touch-action:none;background:#0d121d}
+.topic-intro{max-width:76ch;color:#ded6c6;line-height:1.55}
+.paper-guide{margin:18px 0;padding:14px 16px;border:1px solid #494035;border-radius:10px;background:#101216}
+.paper-guide summary{color:#f2d383;font-weight:bold}
+.paper-guide ol{padding-left:22px;line-height:1.55}
+.paper-guide li+li{margin-top:7px}
+.paper-guide p:last-child{margin-bottom:0}
+</style></head><body><header class="site-header"><div class="site-header-inner"><div class="site-brand"><strong>INVESTIQ</strong><small>INVESTMENT INTELLIGENCE · 5.4</small></div><nav aria-label="Hauptnavigation"><a href="#home">Startseite</a><a href="#markets">Märkte</a><a href="#overview">Marktübersicht</a><a href="#movers">Top-Gewinner / Verlierer</a><a href="#chart">Kursanalyse</a><a href="#portfolio">Portfolio</a><a href="#watch">Watchlist</a><a href="#tax">Steuern</a><a href="#ai">KI</a><a href="#academy">Trading Academy</a><a href="#paper-trading">Paper-Trading</a><a href="#mindset">Mindset</a><a href="#storage">Datenspeicherung</a></nav></div></header><main>
+<section id="home" aria-labelledby="homeTitle">
+  <div class="home-intro">
+    <h1 id="homeTitle">Investieren verstehen</h1>
+    <p>Wer investiert, entscheidet über Chancen und Risiken. Schau dir an, wie sich Märkte bewegen, und prüfe vor einer Entscheidung, worin du investierst, welche Kosten anfallen und welche Verluste du tragen kannst.</p>
+  </div>
+  <div class="home-globe">
+    <canvas id="globe" tabindex="0" aria-label="Drehbarer Globus mit Aktien und Börsenstandorten. Mit den Pfeiltasten drehen. Die Aktien stehen auch im Menüpunkt Märkte zur Auswahl."></canvas>
+    <div class="globe-controls">
+      <small>Ziehen zum Drehen. Sonne und Beleuchtung sind schematisch.</small>
+      <button type="button" id="rotateToggle">Rotation pausieren</button>
+    </div>
+  </div>
+</section>
+<section id="markets"><h2>Global Markets</h2>
+<p class="topic-intro">Wähle einen Börsenplatz, um eine Auswahl der dort gehandelten Aktien zu sehen. Wenn du eine Aktie auswählst, wird ihr Symbol für den Menüpunkt Kursanalyse vorgemerkt.</p><p>Marktdaten von TradingView, gegebenenfalls verzögert.</p><div><h3>Internationale Börsen</h3><div id="cities"></div><h3>Aktien nach Börsenplatz</h3><select id="exchange"></select><input id="stockFilter" placeholder="Name oder Symbol suchen"><div id="exchangeStocks" style="max-height:300px;overflow:auto"></div><p><a id="allStocks" target="_blank" rel="noopener">Weitere Aktien dieser Börse auf TradingView</a></p><small>Ausgewählte Aktien; vollständige Marktlisten beim Datenanbieter.</small></div><div class="featured-stocks"><h3>Bekannte Aktien</h3><div id="featuredStocks" class="stock-links"></div></div><p id="marketChartSelection" class="chart-selection" role="status"></p><div id="ticker"></div></section><section id="chart"><h2>Wertpapiersuche & Kursanalyse</h2>
+<p class="topic-intro">Gib ein Börsenkürzel und ein Symbol ein, etwa NASDAQ:NVDA. Nutze den Chart, um Kursverlauf und Schwankungen über unterschiedliche Zeiträume zu betrachten.</p><form id="search"><label>Symbol (z. B. NASDAQ:AAPL) <input id="symbol" required value="NASDAQ:NVDA"></label><button>Chart öffnen</button></form><p>Weitere Wertpapiere findest du über die integrierte Suche im Chart.</p><div class="charttools"><button type="button" id="fullChart">Chart im Vollbild</button><button type="button" id="bigChart">Chart vergrößern / verkleinern</button></div><div id="chartWidget"></div></section><section id="movers"><h2>Market Movers · Top-Gewinner und Top-Verlierer</h2>
+<p class="topic-intro">Hier siehst du US-Aktien mit besonders starken Kursbewegungen des Handelstags. Die Rangliste zeigt Tagesbewegungen und kann sich im Laufe des Handels ändern.</p><p>Aktien der US-Börsen · Tagesbewegungen · TradingView, gegebenenfalls verzögert.</p><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-market-overview.js"></script><tv-market-overview style="display:block;min-height:650px;width:100%" mode="market-movers" theme="dark"></tv-market-overview><p><a href="https://www.tradingview.com/markets/stocks-usa/market-movers-gainers/" target="_blank" rel="noopener">US-Top-Gewinner</a> · <a href="https://www.tradingview.com/markets/stocks-usa/market-movers-losers/" target="_blank" rel="noopener">US-Top-Verlierer</a></p></section><section id="overview"><div class="eyebrow">GLOBAL MARKET MONITOR</div><h2>Marktübersicht</h2>
+<p class="topic-intro">Vergleiche Aktien, Indizes, ETFs und andere Anlageklassen im Kursfenster. Indizes fassen die Entwicklung mehrerer Wertpapiere zusammen.</p><p>Aktien, ETFs, Indizes, Kryptowährungen, Rohstoffe und Devisen. Wähle eine Kategorie im Kursfenster. Kurse können verzögert sein.</p><div id="quotes"></div></section><section id="portfolio"><h2>Mein Portfolio</h2>
+<p class="topic-intro">Trage deine Positionen mit Stückzahl, Kaufkurs und aktuellem Kurs ein. So siehst du, wie sich der eingegebene Depotwert gegenüber deinen Anschaffungskosten verändert hat.</p><p>Alle Beträge in EUR. Aktuelle Kurse manuell eingeben; keine automatische Bewertung. Bestehende Positionen bitte einmal bearbeiten und die Steuerart auswählen. Schätzung ohne Kirchensteuer, Verlustverrechnung oder weitere Sonderregeln.</p><div class="grid"><div class="metric">Investiert<br><strong id="cost">–</strong></div><div class="metric">Depotwert<br><strong id="value">–</strong></div><div class="metric">Gewinn / Verlust<br><strong id="profit">–</strong></div></div><div class="info"><label><input type="checkbox" id="autoTax" checked> Portfolio automatisch mit Steuerrechner verknüpfen</label><p>Hypothetischer Verkauf aller Positionen zum eingegebenen Kurs. Pauschbetrag wird einmalig in Tabellenreihenfolge auf positive steuerpflichtige Gewinne verteilt. Keine Verlustverrechnung.</p></div><div class="grid"><div class="metric">Geschätzte Steuer<br><strong id="portfolioTax">–</strong></div><div class="metric">Netto-Gewinn / Verlust<br><strong id="portfolioNet">–</strong></div></div><form id="holding"><label>Steuerart <select id="kind"><option value="stock">Aktie / sonstiger voll steuerpflichtiger Kapitalertrag</option><option value="fund">Aktienfonds (30 % Teilfreistellung)</option><option value="other">Andere / ungeklärt (z. B. Krypto, physisches Gold)</option></select></label><label>Name <input id="name" required maxlength="80"></label><label>Stückzahl <input id="qty" type="number" min="0.000001" step="any" required></label><label>Kaufkurs € <input id="buy" type="number" min="0" step="any" required></label><label>Aktueller Kurs € <input id="price" type="number" min="0" step="any" required></label><button id="saveHolding">Hinzufügen</button><button type="button" id="cancel">Abbrechen</button></form><div class="scroll"><table><thead><tr><th>Name</th><th>Stück</th><th>Kaufkurs</th><th>Kurs</th><th>Wert</th><th>G/V</th><th>Steuer (geschätzt)</th><th>Netto-G/V</th><th>Netto-Verkaufswert</th><th>Aktionen</th></tr></thead><tbody id="holdings"></tbody></table></div></section><section id="watch"><h2>Persönliche Watchlist</h2>
+<p class="topic-intro">Speichere interessante Wertpapiere, um ihre Kurse im Blick zu behalten. Für eine Aufnahme genügt das Börsensymbol, etwa XETR:SAP.</p><form id="watchForm"><label>Börse:Symbol <input id="watchSymbol" required placeholder="XETR:EUNL"></label><button>Speichern</button></form><p>Kurs und Tagesveränderung je Wertpapier (nicht dein persönlicher Depotgewinn). Kurse von TradingView in der jeweiligen Handelswährung, ggf. verzögert.</p><p id="watchChartSelection" class="chart-selection" role="status"></p><div id="watchItems" class="watch-grid"></div></section><section id="tax"><h2>Steuerrechner Deutschland</h2>
+<p class="topic-intro">Gib deine steuerpflichtigen Kapitalerträge und den noch verfügbaren Sparer-Pauschbetrag ein. Daraus berechnet INVESTIQ eine vereinfachte Schätzung für Deutschland.</p><p>Vereinfachte Schätzung für steuerpflichtige Kapitalerträge, ohne Kirchensteuer, Teilfreistellung, Verlustverrechnung oder ausländische Quellensteuer.</p><details><summary>Was bedeuten die Eingabefelder?</summary><div class="info"><p><strong>Kapitalertrag:</strong> Steuerpflichtige Erträge aus Geldanlagen, beispielsweise realisierte Aktiengewinne, Dividenden und Zinsen. Nicht den gesamten Verkaufserlös eingeben.</p><p><strong>Verbleibender Sparer-Pauschbetrag:</strong> Noch ungenutzter Teil des jährlichen Pauschbetrags (1.000 € einzeln oder 2.000 € bei Zusammenveranlagung). Beispiel: 300 € bereits genutzt, 700 € verbleiben.</p><p>Beispiel: 2.000 € Aktiengewinn, 1.000 € verbleibender Pauschbetrag, 250 € Steuer und 13,75 € Solidaritätszuschlag. Netto: 1.736,25 € ohne Kirchensteuer.</p></div></details><form id="taxForm"><label>Kapitalertrag € <input id="gain" type="number" min="0" step="any" required></label><label>Verbleibender Sparer-Pauschbetrag € <input id="allowance" type="number" min="0" step="any" value="1000" required></label><button>Berechnen</button></form><button type="button" id="fromPortfolio">Portfolio übernehmen</button><p id="portfolioTaxNote"></p><p id="taxResult" aria-live="polite"></p></section><section id="academy"><div class="eyebrow">INVESTIQ EDUCATION</div><h2>Trading Academy</h2>
+<p class="topic-intro">Arbeite die Lektionen durch und probiere die Lernrechnung zur Positionsgröße aus. Sie zeigt, wie Risikobudget und Abstand zum geplanten Stop zusammenhängen.</p><p>Vom ersten Chart bis zum eigenen Handelsplan. Lerninhalte, keine Kauf- oder Verkaufsempfehlungen.</p><div class="academy-grid">
+<article class="lesson"><h3>01 · Grundlagen</h3><p>Trading versucht, von Kursbewegungen zu profitieren. Anders als langfristiges Investieren stehen oft kürzere Zeiträume im Vordergrund.</p><details><summary>Handelsstile verstehen</summary><p>Daytrading: Positionen innerhalb eines Handelstags. Swingtrading: mehrere Tage oder Wochen. Scalping: sehr kurze Trades, bei denen Kosten besonders ins Gewicht fallen.</p><p>Long bedeutet auf steigende Kurse setzen; Short auf fallende. Leerverkäufe können theoretisch unbegrenzte Verluste verursachen.</p></details></article>
+<article class="lesson"><h3>02 · Charts lesen</h3><p>Kerzen zeigen Eröffnung, Schluss, Hoch und Tief eines Zeitraums.</p><svg viewBox="0 0 260 100" width="100%" role="img" aria-label="Beispiel steigende und fallende Kerze"><g stroke="#49c99a" stroke-width="2"><path d="M65 10V90"/><rect x="49" y="30" width="32" height="40" fill="#49c99a"/></g><g stroke="#ed7777" stroke-width="2"><path d="M195 10V90"/><rect x="179" y="30" width="32" height="40" fill="#ed7777"/></g><g fill="#ddd" font-size="11"><text x="88" y="34">Schluss</text><text x="88" y="72">Eröffnung</text><text x="218" y="34">Open</text><text x="218" y="72">Close</text></g></svg><details><summary>Trends und Indikatoren</summary><p>Höhere Hochs und Tiefs können einen Aufwärtstrend anzeigen. Unterstützung und Widerstand sind mögliche Reaktionszonen, keine sicheren Grenzen. RSI und gleitende Durchschnitte beschreiben vergangene Kursdaten und garantieren keine Prognose.</p></details></article>
+<article class="lesson"><h3>03 · Orderarten</h3><p>Market: Ausführung zum verfügbaren Preis. Limit: Ausführung nur zum Limit oder besser, möglicherweise gar nicht.</p><details><summary>Stop-Loss und Take-Profit</summary><p>Ein Stop-Loss soll Verluste begrenzen, kann aber bei Kurssprüngen schlechter ausgeführt werden. Ein Take-Profit dient dem geplanten Ausstieg bei einem Gewinnziel. Ausführung ist nicht garantiert.</p></details></article>
+<article class="lesson"><h3>04 · Risikomanagement</h3><p>Vor jedem Trade den möglichen Verlust planen. Hebel vergrößern Gewinne und Verluste; ein Totalverlust ist möglich.</p><details><summary>Positionsgröße berechnen</summary><p>Beispiel: 1.000 € Kapital, frei gewähltes Risikobudget 10 €, Einstieg 50 €, geplanter Stop 48 €. Rechnerisch 5 Stück vor Kosten und Kursabweichungen.</p><p>Das ist eine Lernrechnung, keine Empfehlung für eine bestimmte Risikogrenze.</p></details></article>
+<article class="lesson"><h3>05 · Risiko-Rechner</h3><label>Risikobudget (€)<input id="learnRisk" type="number" min="0" step="any" value="10"></label><label>Einstieg (€)<input id="learnEntry" type="number" min="0" step="any" value="50"></label><label>Stop (€)<input id="learnStop" type="number" min="0" step="any" value="48"></label><button type="button" id="learnCalc">Berechnen</button><p id="learnResult" aria-live="polite"></p><small>Nur ungehebeltes Long-Beispiel, ganze Stücke, ohne Gebühren, Kapitalgrenze und Slippage.</small></article>
+<article class="lesson"><h3>06 · Üben und auswerten</h3><p>Paper Trading simuliert Trades ohne echtes Geld. Dokumentiere Einstieg, Ausstieg, Kosten und Fehler. Vergangene Ergebnisse garantieren keine zukünftigen Gewinne.</p><a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView zum Üben öffnen</a></article></div></section>
+<section id="paper-trading">
+  <div class="eyebrow">INVESTIQ EDUCATION</div>
+  <h2>Paper-Trading-Simulator</h2>
+  <p>Übe mit 10.000 € virtuellem Startkapital. Gib Kurse und Gebühren in EUR ein. Deine Übungstrades werden sofort zum eingegebenen Kurs simuliert und lokal gespeichert.</p>
+  <div class="grid">
+    <div class="metric">Verfügbares Guthaben<br><strong id="paperCash">–</strong></div>
+    <div class="metric">Gesamtwert mit Barbestand<br><strong id="paperValue">–</strong></div>
+    <div class="metric">Realisierter Gewinn / Verlust<br><strong id="paperRealized">–</strong></div>
+  </div>
+  <details class="paper-guide" open>
+  <summary>So funktioniert Paper-Trading</summary>
+  <ol>
+    <li><strong>Aktie wählen.</strong> Gib beispielsweise <code>XETR:SAP</code> ein und klicke auf „Chart anzeigen“.</li>
+    <li><strong>Virtuell kaufen.</strong> Wähle „Kaufen“ und trage die Stückzahl, den Übungskurs und die Gebühr in EUR ein. „Order simulieren“ bucht den Kauf vom virtuellen Guthaben ab.</li>
+    <li><strong>Position beobachten.</strong> Unter „Offene Positionen“ kannst du separat einen neuen Bewertungskurs eingeben. Damit aktualisierst du den Depotwert und den offenen Gewinn oder Verlust.</li>
+    <li><strong>Virtuell verkaufen.</strong> Wähle „Verkaufen“, gib dasselbe Symbol und die gewünschte Stückzahl ein. Nach der Buchung siehst du das Ergebnis in der Handelshistorie.</li>
+  </ol>
+  <p><strong>Beispiel mit frei gewählten Kursen.</strong> Du kaufst 2 Stück zu je 100 € und zahlst 1 € Gebühr. Verkaufst du beide später für je 110 € bei erneut 1 € Gebühr, beträgt dein realisierter Gewinn 18 €.</p>
+  <p>Der Chart zeigt TradingView-Marktdaten. Für die virtuelle Buchung gilt der Kurs, den du selbst eingibst.</p>
+</details>
+<form id="paperOrder" class="paper-form">
+    <label>Order <select name="side"><option value="buy">Kaufen</option><option value="sell">Verkaufen</option></select></label>
+    <label>Börse:Symbol <input name="symbol" value="XETR:SAP" maxlength="40" required></label><button type="button" id="paperShowChart">Chart anzeigen</button>
+    <label>Ganze Stücke <input name="quantity" type="number" step="1" min="1" value="1" required></label>
+    <label>Ausführungskurs (€) <input name="price" type="number" step="0.01" min="0.01" required></label>
+    <label>Gebühr (€) <input name="fee" type="number" step="0.01" min="0" value="0" required></label>
+    <button>Order simulieren</button>
+  </form>
+  <p id="paperStatus" role="status"></p>
+  <h3 id="paperChartTitle">Kurschart</h3>
+  <p>TradingView-Kurse können verzögert sein und in einer anderen Handelswährung angezeigt werden. Für die Simulation gibst du den Ausführungskurs in EUR ein.</p>
+  <p id="paperChartStatus" role="status"></p>
+  <div id="paperChart" aria-labelledby="paperChartTitle"></div>
+  <p><a id="paperChartLink" href="https://de.tradingview.com/chart/?symbol=XETR%3ASAP" target="_blank" rel="noopener">Chart auf TradingView öffnen</a></p>
+  <h3>Offene Positionen</h3>
+  <p id="paperNoPositions">Dein Übungsdepot ist leer.</p>
+  <div class="scroll"><table><thead><tr><th>Symbol</th><th>Stück</th><th>Einstand inkl. Gebühren</th><th>Bewertungskurs</th><th>Wert</th><th>Offener G/V</th></tr></thead><tbody id="paperPositions"></tbody></table></div>
+  <form id="paperValuation" class="paper-form" hidden>
+    <label>Position <select name="symbol" required></select></label>
+    <label>Neuer Bewertungskurs (€) <input name="price" type="number" step="0.01" min="0" required></label>
+    <button>Kurs aktualisieren</button>
+  </form>
+  <h3>Handelshistorie</h3>
+  <p id="paperNoTrades">Noch keine simulierten Orders.</p>
+  <div class="scroll"><table><thead><tr><th>Zeitpunkt</th><th>Order</th><th>Symbol</th><th>Stück</th><th>Kurs</th><th>Gebühr</th><th>Realisierter G/V</th></tr></thead><tbody id="paperTrades"></tbody></table></div>
+</section>
+<section id="mindset"><div class="eyebrow">INVESTIQ PSYCHOLOGY</div><h2>Trading Mindset</h2>
+<p class="topic-intro">Nutze die Checkliste vor einem Trade und das Tagebuch danach. So kannst du festhalten, ob du dich an deinen Plan gehalten hast.</p><p>Disziplin, Geduld und Risikobewusstsein statt Gewinnversprechen.</p><div class="academy-grid"><article class="lesson"><h3>Emotionen erkennen</h3><p><strong>FOMO:</strong> Angst, eine Chance zu verpassen. Nicht aus Zeitdruck handeln.</p><p><strong>Revenge Trading:</strong> Verluste sofort zurückholen wollen. Handel unterbrechen, statt das Risiko zu erhöhen.</p><p><strong>Overtrading:</strong> Zu häufig handeln, auch ohne nachvollziehbares Setup.</p></article><article class="lesson"><h3>Disziplin und Geduld</h3><p>Ein guter Prozess kann trotzdem zu einem Verlust führen. Ein Gewinn beweist umgekehrt nicht, dass die Entscheidung gut war.</p><p>Lege Regeln vor dem Trade fest, akzeptiere Unsicherheit und bewerte Entscheidungen über viele Beobachtungen.</p></article><article class="lesson"><h3>01 · Wahrscheinlichkeiten statt Gewissheit</h3><p>Auch ein plausibles Setup kann scheitern. Ein einzelner Gewinn oder Verlust sagt wenig über eine Strategie aus.</p><p><strong>Praxis:</strong> Beurteile Entscheidungen anhand vorher festgelegter Regeln und einer ausreichend großen Stichprobe. Übe zunächst im Demokonto; auch dort sind Ergebnisse kein Beleg für künftige Gewinne.</p></article><article class="lesson"><h3>02 · FOMO und impulsive Entscheidungen</h3><p>Steigende Kurse und soziale Medien können das Gefühl erzeugen, sofort handeln zu müssen.</p><p><strong>Praxis:</strong> Notiere vor jedem Einstieg den sachlichen Grund. Fehlt ein nachvollziehbarer Plan, verzichte auf den Trade. Eine verpasste Gelegenheit ist kein realisierter Verlust.</p></article><article class="lesson"><h3>03 · Umgang mit Verlusten</h3><p>Verlustaversion kann dazu führen, dass man Verlustpositionen zu lange hält oder Risiken erhöht, um Verluste zurückzuholen.</p><p><strong>Praxis:</strong> Definiere vorab ein persönliches Verlustlimit und eine Regel für Handelsunterbrechungen. Vergrößere eine Position nicht allein aus Frust. Stop-Orders garantieren keinen Ausführungskurs.</p></article><article class="lesson"><h3>04 · Selbstüberschätzung und Denkfehler</h3><p>Nach einer Gewinnserie kann Zufall mit Können verwechselt werden. Der Bestätigungsfehler lässt uns Gegenargumente ausblenden.</p><p><strong>Praxis:</strong> Schreibe auch Gründe gegen einen Einstieg auf. Ändere Risikogrenzen nicht spontan nach Gewinnen.</p></article><article class="lesson"><h3>05 · Geduld und Routinen</h3><p>Nicht zu handeln ist eine gültige Entscheidung. Müdigkeit, Stress und Zeitdruck können die Konzentration beeinträchtigen.</p><p><strong>Praxis:</strong> Plane feste Zeiten für Vorbereitung und Nachbereitung. Prüfe deinen Zustand und verzichte bei fehlender Konzentration auf Handel.</p></article><article class="lesson"><h3>06 · Nachhaltiges Risikobewusstsein</h3><p>Trading kann erhebliche Verluste verursachen, besonders mit Hebel. Geld für Miete, Notfälle oder laufende Ausgaben gehört nicht ins Handelsrisiko.</p><p><strong>Praxis:</strong> Lege ein finanziell tragbares Budget fest. Wenn Handel zwanghaft wird oder du Verluste verheimlichst, unterbrich ihn und suche Unterstützung.</p></article><article class="lesson"><h3>07 · Wochenreflexion</h3><p>Miss nicht nur den finanziellen Erfolg, sondern auch die Einhaltung deiner Regeln.</p><p><strong>Praxis:</strong> Frage dich: Welche Entscheidungen waren geplant? Welche waren impulsiv? Welche einzelne Verhaltensänderung möchte ich nächste Woche üben?</p></article><article class="lesson"><h3>Checkliste vor dem Trade</h3><div id="mindChecks"><label><input type="checkbox"> Ich kann den Einstieg begründen.</label><label><input type="checkbox"> Mein maximal geplantes Risiko ist festgelegt.</label><label><input type="checkbox"> Mein Ausstieg ist geplant.</label><label><input type="checkbox"> Ich handle nicht aus Angst oder Frust.</label><label><input type="checkbox"> Ich kann einen Verlust finanziell verkraften.</label><label><input type="checkbox"> Ich habe Gegenargumente geprüft.</label><label><input type="checkbox"> Ich bin konzentriert und nicht unter Zeitdruck.</label><label><input type="checkbox"> Ich kenne meine Regel für eine Handelspause.</label></div><p id="mindProgress" aria-live="polite">0 von 8 reflektiert</p><small>Eine vollständige Checkliste bedeutet nicht, dass ein Trade sicher ist.</small></article><article class="lesson"><h3>Mein Trading-Tagebuch</h3><label for="mindJournal">Was war mein Plan? Was habe ich gefühlt? Was lerne ich daraus?</label><textarea id="mindJournal" placeholder="Datum / Setup / Emotionen vor und nach dem Trade / Regeln eingehalten? / Ergebnis / Erkenntnis / nächste Verbesserung"></textarea><button type="button" id="mindSave">Notizen speichern</button><p id="mindStatus" role="status"></p><small>Nur lokal in diesem Browser gespeichert.</small></article></div></section><section id="ai"><h2>KI-Analyse</h2><p>Noch nicht angebunden. Eine echte KI benötigt einen sicheren Backend-Dienst.</p></section><section id="storage"><h2>Datenspeicherung</h2>
+<p class="topic-intro">Mit der JSON-Sicherung lädst du eine Kopie deiner lokal gespeicherten Portfolio-, Watchlist- und Paper-Trading-Daten herunter.</p><p>Portfolio und Watchlist bleiben in diesem Browser. Keine Anmeldung, keine Synchronisierung. Browserdaten können gelöscht werden.</p><button id="backup">JSON-Sicherung exportieren</button><p id="storageStatus" role="status"></p></section><p id="siteDisclaimer">INVESTIQ · Keine Anlageberatung</p></main><script>
+const $=id=>document.getElementById(id), eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});let holdings=[],watch=[],edit=-1;try{holdings=JSON.parse(localStorage.getItem('investiq4holdings')||'[]');watch=JSON.parse(localStorage.getItem('investiq4watch')||'[]')}catch(e){$('storageStatus').textContent='Gespeicherte Daten konnten nicht gelesen werden.'}function save(){try{localStorage.setItem('investiq4holdings',JSON.stringify(holdings));localStorage.setItem('investiq4watch',JSON.stringify(watch));$('storageStatus').textContent='Lokal gespeichert.'}catch(e){$('storageStatus').textContent='Speichern fehlgeschlagen. Bitte Sicherung exportieren.'}}
+function widget(id,type,config,height){const host=$(id);host.replaceChildren();const box=document.createElement('div');box.className='tradingview-widget-container';if(height)box.style.height=height+'px';const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';if(height)inner.style.height='calc(100% - 32px)';box.append(inner);const credit=document.createElement('div');credit.className='tradingview-widget-copyright';const link=document.createElement('a');link.href='https://www.tradingview.com/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Marktdaten von TradingView';credit.append(link);box.append(credit);const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+type+'.js';s.async=true;s.textContent=JSON.stringify(config);box.append(s);host.append(box)}
+const groups=[['Aktien','NASDAQ:AAPL','NASDAQ:NVDA','NASDAQ:MSFT','NASDAQ:TSLA'],['ETFs','XETR:EUNL','XETR:VWCE','XETR:SXR8'],['Krypto','BITSTAMP:BTCUSD','BITSTAMP:ETHUSD'],['Rohstoffe','OANDA:XAUUSD','OANDA:XAGUSD','TVC:UKOIL','TVC:USOIL'],['Indizes','SP:SPX','NASDAQ:NDX','XETR:DAX','TVC:NI225'],['Devisen','FX:EURUSD','FX:GBPUSD','FX:USDJPY','FX:USDCHF'],['Europa','XETR:SAP','XETR:SIE','XETR:ALV','EURONEXT:MC','EURONEXT:ASML']];widget('ticker','ticker-tape',{symbols:['FOREXCOM:SPXUSD','INDEX:DEU40','NASDAQ:NVDA','BITSTAMP:BTCUSD','OANDA:XAUUSD'].map(proName=>({proName})),colorTheme:'dark',locale:'de_DE',isTransparent:true,displayMode:'adaptive'});widget('quotes','market-quotes',{width:'100%',height:'100%',colorTheme:'dark',locale:'de_DE',symbolsGroups:groups.map(([name,...symbols])=>({name,symbols:symbols.map(name=>({name}))}))},900);let chartHeight=700;function chart(symbol){$('symbol').value=symbol;widget('chartWidget','advanced-chart',{autosize:true,symbol,interval:'D',timezone:'Europe/Berlin',theme:'dark',style:'1',locale:'de_DE',allow_symbol_change:true,hide_side_toolbar:false},chartHeight)}chart('NASDAQ:NVDA');$('search').onsubmit=e=>{e.preventDefault();chart($('symbol').value.trim().toUpperCase())};
+function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;return b}function reset(){edit=-1;$('holding').reset();$('saveHolding').textContent='Hinzufügen'}$('cancel').onclick=reset;function render(){let cost=0,value=0,totalTax=0,net=0,unknown=false;let remaining=Math.max(0,+$('allowance').value||0);const linked=$('autoTax').checked;$('holdings').replaceChildren();holdings.forEach((h,i)=>{cost+=h.qty*h.buy;value+=h.qty*h.price;const gain=h.qty*(h.price-h.buy),factor=h.kind==='fund'?.7:h.kind==='stock'?1:null;let tax=null;if(linked&&factor!==null){const taxable=Math.max(0,gain*factor),used=Math.min(remaining,taxable);remaining-=used;tax=(taxable-used)*.26375;totalTax+=tax;net+=gain-tax}else unknown=true;const tr=document.createElement('tr');[h.name,h.qty,eur(h.buy),eur(h.price),eur(h.qty*h.price),eur(gain),tax===null?'–':eur(tax),tax===null?'–':eur(gain-tax),tax===null?'–':eur(h.qty*h.price-tax)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});const td=document.createElement('td');td.append(button('Bearbeiten',()=>{edit=i;$('kind').value=h.kind||'other';['name','qty','buy','price'].forEach(k=>$(k).value=h[k]);$('saveHolding').textContent='Änderung speichern';$('holding').scrollIntoView()}),button('Löschen',()=>{if(confirm('Position löschen?')){holdings.splice(i,1);reset();save();render()}}));tr.append(td);$('holdings').append(tr)});$('cost').textContent=eur(cost);$('value').textContent=eur(value);$('profit').textContent=eur(value-cost)+(cost?' ('+((value-cost)/cost*100).toFixed(2)+' %)':'');$('portfolioTax').textContent=linked?eur(totalTax)+(unknown?' (Teilbetrag)':''):'–';$('portfolioNet').textContent=linked?eur(net)+(unknown?' (Teilbetrag)':''):'–';$('portfolioTaxNote').textContent=unknown?'Nicht alle Positionen sind steuerlich eingeordnet oder die Verknüpfung ist deaktiviert.':'Portfolio-Schätzung verwendet den Pauschbetrag nur einmal.';renderWatch()}let watchKey;function renderWatch(){const key=JSON.stringify(watch);if(key===watchKey)return;watchKey=key;$('watchItems').replaceChildren();if(!watch.length){$('watchItems').textContent='Noch keine Favoriten. Füge ein Wertpapier hinzu.';return}const aliases={APPLE:'NASDAQ:AAPL',AAPL:'NASDAQ:AAPL',NVIDIA:'NASDAQ:NVDA',NVDA:'NASDAQ:NVDA',TESLA:'NASDAQ:TSLA',TSLA:'NASDAQ:TSLA',BITCOIN:'BITSTAMP:BTCUSD',BTC:'BITSTAMP:BTCUSD',MICROSOFT:'NASDAQ:MSFT'};watch.forEach((s,i)=>{const symbol=aliases[s.toUpperCase()]||s.toUpperCase();const row=document.createElement('article');row.className='watch-card';const heading=document.createElement('strong');heading.textContent=s;const host=document.createElement('div');host.id='watchQuote'+i;const actions=document.createElement('div');actions.className='watch-actions';actions.append(button('Für Kursanalyse auswählen',()=>selectForChart(symbol,'watchChartSelection')),button('Entfernen',()=>{watch.splice(i,1);save();render()}));row.append(heading,host,actions);$('watchItems').append(row);widget(host.id,'single-quote',{symbol,width:'100%',isTransparent:true,colorTheme:'dark',locale:'de_DE'},150)})} $('holding').onsubmit=e=>{e.preventDefault();const h={kind:$('kind').value,name:$('name').value.trim(),qty:+$('qty').value,buy:+$('buy').value,price:+$('price').value};if(!h.name||!Number.isFinite(h.qty*h.buy)||!Number.isFinite(h.qty*h.price))return;if(edit<0)holdings.push(h);else holdings[edit]=h;reset();save();render()};$('watchForm').onsubmit=e=>{e.preventDefault();const s=$('watchSymbol').value.trim().toUpperCase();if(s&&!watch.includes(s))watch.push(s);$('watchForm').reset();save();render()};$('taxForm').onsubmit=e=>{e.preventDefault();const g=+$('gain').value,t=Math.max(0,g-(+$('allowance').value))*.25,soli=t*.055;$('taxResult').textContent='Kapitalertragsteuer: '+eur(t)+' · Solidaritätszuschlag: '+eur(soli)+' · Nettoertrag: '+eur(g-t-soli)};$('allowance').addEventListener('input',render);$('autoTax').onchange=render;$('fromPortfolio').onclick=()=>{const taxable=holdings.reduce((sum,h)=>sum+(h.kind==='stock'?1:h.kind==='fund'?.7:0)*Math.max(0,h.qty*(h.price-h.buy)),0);$('gain').value=taxable;$('taxForm').requestSubmit();$('portfolioTaxNote').textContent='Übernommen: positive steuerpflichtige Gewinne eingeordneter Positionen nach ggf. Teilfreistellung; keine Verlustverrechnung. Andere und alte nicht eingeordnete Positionen ausgeschlossen.'};$('backup').onclick=()=>{const data={holdings,watch};$('backup').dispatchEvent(new CustomEvent('investiq:backup',{detail:data}));const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='investiq-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
+
+$('bigChart').onclick=()=>{chartHeight=chartHeight===700?950:700;chart($('symbol').value)};
+$('fullChart').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if($('chart').requestFullscreen){await $('chart').requestFullscreen()}else{chartHeight=950;chart($('symbol').value);$('chart').scrollIntoView()}}catch(e){chartHeight=950;chart($('symbol').value)}};
+const places=[['Frankfurt',50.11,8.68,'INDEX:DEU40'],['New York',40.71,-74.01,'FOREXCOM:SPXUSD'],['London',51.5,-.12,'FOREXCOM:UKXGBP'],['Tokio',35.68,139.69,'INDEX:NKY'],['Hongkong',22.28,114.16,'TVC:HSI'],['Sydney',-33.87,151.21,'ASX:XJO']];
+const listings=[['Frankfurt','germany',[['SAP','XETR:SAP'],['Siemens','XETR:SIE'],['Allianz','XETR:ALV'],['BMW','XETR:BMW'],['Deutsche Telekom','XETR:DTE']]],['New York','usa',[['Apple','NASDAQ:AAPL'],['NVIDIA','NASDAQ:NVDA'],['Microsoft','NASDAQ:MSFT'],['Tesla','NASDAQ:TSLA'],['Amazon','NASDAQ:AMZN'],['Alphabet','NASDAQ:GOOGL'],['JPMorgan','NYSE:JPM'],['Coca-Cola','NYSE:KO']]],['London','united-kingdom',[['Shell','LSE:SHEL'],['HSBC','LSE:HSBA'],['AstraZeneca','LSE:AZN']]],['Tokio','japan',[['Toyota','TSE:7203'],['Sony','TSE:6758'],['Nintendo','TSE:7974']]],['Hongkong','hong-kong',[['Tencent','HKEX:700'],['Alibaba','HKEX:9988'],['BYD','HKEX:1211']]],['Sydney','australia',[['BHP','ASX:BHP'],['Commonwealth Bank','ASX:CBA'],['CSL','ASX:CSL']]]];for(const [city] of listings){const o=document.createElement('option');o.value=city;o.textContent=city;$('exchange').append(o)}function showStocks(){const [city,country,stocks]=listings.find(x=>x[0]===$('exchange').value)||listings[0];$('allStocks').href='https://www.tradingview.com/markets/stocks-'+country+'/market-movers-all-stocks/';$('exchangeStocks').replaceChildren();const q=$('stockFilter').value.toLowerCase();for(const [name,sym] of stocks.filter(x=>x.join(' ').toLowerCase().includes(q)))$('exchangeStocks').append(button(name+' · '+sym,()=>selectForChart(sym,'marketChartSelection')))} $('exchange').onchange=showStocks;$('stockFilter').oninput=showStocks;showStocks();
+const cv=$('globe'),ctx=cv.getContext('2d');let angle=0.72,rotating=true,drag=null;
+const globeStocks = {
+  'Frankfurt':['SAP','XETR:SAP'], 'New York':['Apple','NASDAQ:AAPL'],
+  'London':['Shell','LSE:SHEL'], 'Tokio':['Toyota','TSE:7203'],
+  'Hongkong':['Tencent','HKEX:700'], 'Sydney':['BHP','ASX:BHP']
+};
+const landPoints=[];
+const globeLand=new Image();
+globeLand.onload=()=>{
+  const mask=document.createElement('canvas');
+  mask.width=globeLand.width;
+  mask.height=globeLand.height;
+  const surface=mask.getContext('2d');
+  surface.drawImage(globeLand,0,0);
+  const pixels=surface.getImageData(0,0,mask.width,mask.height).data;
+  for(let lat=-84;lat<=84;lat+=1.8){
+    const step=1.8/Math.cos(lat*Math.PI/180);
+    for(let lon=-180;lon<180;lon+=step){
+      const x=Math.floor((lon+180)/360*mask.width);
+      const y=Math.floor((90-lat)/180*mask.height);
+      if(pixels[(y*mask.width+x)*4]>100)landPoints.push([lat,lon]);
+    }
+  }
+};
+globeLand.src='data:image/png;base64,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';
+for(const [name,lat,lon,sym] of places){$('cities').append(button(name+' · '+sym,()=>{angle=-lon*Math.PI/180;rotating=false;$('rotateToggle').textContent='Rotation starten';$('exchange').value=name;$('stockFilter').value='';showStocks()}))}
+$('rotateToggle').onclick=()=>{rotating=!rotating;$('rotateToggle').textContent=rotating?'Rotation pausieren':'Rotation starten'};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){rotating=false;$('rotateToggle').textContent='Rotation starten'}
+function stopRotation(){
+  rotating=false;
+  $('rotateToggle').textContent='Rotation starten';
+}
+cv.addEventListener('pointerdown',event=>{
+  if(drag||event.button!==0)return;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+  stopRotation();
+  cv.setPointerCapture(event.pointerId);
+});
+cv.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId)return;
+  angle+=(event.clientX-drag.x)*.012;
+  tilt=Math.max(-1.3,Math.min(1.3,tilt+(event.clientY-drag.y)*.009));
+  drag.x=event.clientX;
+  drag.y=event.clientY;
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture']){
+  cv.addEventListener(event,evt=>{if(drag?.id===evt.pointerId)drag=null;});
+}
+cv.addEventListener('keydown',event=>{
+  const direction={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[event.key];
+  if(!direction)return;
+  event.preventDefault();
+  stopRotation();
+  angle+=direction[0];
+  tilt=Math.max(-1.3,Math.min(1.3,tilt+direction[1]));
+});
+const radians = Math.PI / 180;
+const cameraDistance = 3.5;
+const sphereScale = Math.sqrt(cameraDistance ** 2 - 1);
+const visibleDepth = 1 / cameraDistance;
+let tilt = 0.30;
+let lastFrame;
+const gridLines = [
+  ...[-60,-30,0,30,60].map(lat=>Array.from({length:145},(_,i)=>[lat,i*2.5-180])),
+  ...Array.from({length:12},(_,i)=>Array.from({length:73},(_,j)=>[j*2.5-90,i*30-180]))
+];
+const stars = Array.from({length:110},(_,i)=>[(i*.61803398875)%1,(i*.754877666)%1,(i*.3587)%1]);
+
+function drawGlobe(time){
+  requestAnimationFrame(drawGlobe);
+  const elapsed=Math.min(40,time-(lastFrame??time));
+  lastFrame=time;
+  const w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  if(rotating&&drag===null)angle=(angle+elapsed*.00016)%(2*Math.PI);
+
+  const density=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(w*density)||cv.height!==Math.round(h*density)){
+    cv.width=Math.round(w*density);
+    cv.height=Math.round(h*density);
+  }
+  ctx.setTransform(density,0,0,density,0,0);
+  ctx.clearRect(0,0,w,h);
+  const cx=w*.48, cy=h*.52, radius=Math.min(w*.395,h*.43);
+  const sunX=w*.86, sunY=h*.19;
+  const sinTilt=Math.sin(tilt), cosTilt=Math.cos(tilt);
+
+  function circle(x,y,r){
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,2*Math.PI);
+  }
+
+  function project(lat,lon){
+    const phi=lat*radians, lambda=lon*radians+angle;
+    const equator=Math.cos(phi);
+    const x=equator*Math.sin(lambda), north=Math.sin(phi), front=equator*Math.cos(lambda);
+    const y=north*cosTilt-front*sinTilt;
+    const depth=north*sinTilt+front*cosTilt;
+    const perspective=radius*sphereScale/(cameraDistance-depth);
+    const light=Math.max(0,.63*x+.52*y+.58*depth);
+    return [cx+perspective*x,cy-perspective*y,depth,light];
+  }
+
+  for(const [x,y,alpha] of stars){
+    ctx.fillStyle='rgba(215,228,255,'+(.10+alpha*.48)+')';
+    ctx.fillRect(x*w,y*h,alpha>.85?1.6:1,alpha>.85?1.6:1);
+  }
+
+  const sunRadius=Math.min(w,h)*.11;
+  const sun=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunRadius);
+  sun.addColorStop(0,'#fff7cf');
+  sun.addColorStop(.11,'#ffde8a');
+  sun.addColorStop(.25,'#f8ae405d');
+  sun.addColorStop(1,'#f8ae4000');
+  circle(sunX,sunY,sunRadius);ctx.fillStyle=sun;ctx.fill();
+
+  const halo=ctx.createRadialGradient(cx,cy,radius*.92,cx,cy,radius*1.14);
+  halo.addColorStop(0,'#699fe400');
+  halo.addColorStop(.36,'#5988d851');
+  halo.addColorStop(1,'#37558a00');
+  circle(cx,cy,radius*1.14);ctx.fillStyle=halo;ctx.fill();
+
+  const ocean=ctx.createRadialGradient(cx+radius*.42,cy-radius*.42,0,cx-radius*.15,cy+radius*.18,radius*1.15);
+  ocean.addColorStop(0,'#426889');
+  ocean.addColorStop(.39,'#24445e');
+  ocean.addColorStop(.71,'#11263d');
+  ocean.addColorStop(1,'#080e1a');
+  circle(cx,cy,radius);ctx.fillStyle=ocean;ctx.fill();
+
+  ctx.lineWidth=.65;
+  ctx.strokeStyle='#93b9dd45';
+  for(const points of gridLines){
+    ctx.beginPath();
+    let previous=false;
+    for(const [lat,lon] of points){
+      const [x,y,depth]=project(lat,lon);
+      const visible=depth>=visibleDepth;
+      if(visible){if(previous)ctx.lineTo(x,y);else ctx.moveTo(x,y);}
+      previous=visible;
+    }
+    ctx.stroke();
+  }
+
+  const dotBands=Array.from({length:6},()=>[]);
+  for(const [lat,lon] of landPoints){
+    const [x,y,depth,light]=project(lat,lon);
+    if(depth>visibleDepth)dotBands[Math.min(5,Math.floor(light*6))].push(x,y);
+  }
+  const dotSize=Math.max(.85,radius*.010);
+  for(const [band,points] of dotBands.entries()){
+    ctx.fillStyle='rgba(248,216,141,'+(.13+band*.135)+')';
+    for(let i=0;i<points.length;i+=2)ctx.fillRect(points[i],points[i+1],dotSize,dotSize);
+  }
+
+  const edge=ctx.createLinearGradient(cx-radius,cy+radius,cx+radius,cy-radius);
+  edge.addColorStop(0,'#203c69');
+  edge.addColorStop(.55,'#789bc4');
+  edge.addColorStop(1,'#ffe0a6');
+  circle(cx,cy,radius);ctx.lineWidth=1.35;ctx.strokeStyle=edge;ctx.stroke();
+
+  const citiesByPosition=places.map(([name,lat,lon])=>({name,point:project(lat,lon)}))
+    .filter(({point})=>point[2]>visibleDepth+.035).sort((a,b)=>a.point[0]-b.point[0]);
+  for(const [index,{name,point:[x,y]}] of citiesByPosition.entries()){
+    const [company]=globeStocks[name];
+    circle(x,y,7);ctx.fillStyle='#ffcb6b38';ctx.fill();
+    circle(x,y,3.3);ctx.fillStyle='#ffe2a1';ctx.fill();
+    ctx.font='600 11px system-ui';
+    const width=ctx.measureText(company).width+14;
+    const left=Math.max(4,Math.min(w-width-4,x+7));
+    const top=Math.max(6,y-30-(index%3)*21);
+    ctx.strokeStyle='#b89a50';
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(left+4,top+18);ctx.stroke();
+    ctx.fillStyle='#171819';ctx.fillRect(left,top,width,19);
+    ctx.strokeRect(left,top,width,19);
+    ctx.fillStyle='#ffe2a1';ctx.fillText(company,left+7,top+13);
+  }
+}
+requestAnimationFrame(drawGlobe);
+</script><script>(()=>{const el=id=>document.getElementById(id);el('learnCalc').onclick=()=>{const r=el('learnRisk').valueAsNumber,e=el('learnEntry').valueAsNumber,t=el('learnStop').valueAsNumber;el('learnResult').textContent=Number.isFinite(r)&&Number.isFinite(e)&&Number.isFinite(t)&&r>0&&e>t&&t>=0?'Rechnerisch '+Math.floor(r/(e-t)).toLocaleString('de-DE')+' Stück vor Kosten.':'Bitte positives Risikobudget und einen Stop unter dem Einstieg eingeben.'};el('mindChecks').addEventListener('change',()=>{el('mindProgress').textContent=el('mindChecks').querySelectorAll('input:checked').length+' von 8 reflektiert'});try{el('mindJournal').value=localStorage.getItem('investiq53journal')||''}catch(e){}el('mindSave').onclick=()=>{try{localStorage.setItem('investiq53journal',el('mindJournal').value);el('mindStatus').textContent='Gespeichert.'}catch(e){el('mindStatus').textContent='Speichern nicht möglich.'}}})();</script><script type="module">
+const startCash = 1_000_000;
+const storageKey = 'investiqPaperTrading1';
+const newAccount = () => ({cash:startCash, positions:[], trades:[]});
+const eur = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const money = (cents) => eur.format(cents / 100);
+const symbolFormat = /^[A-Z0-9_]+:[A-Z0-9._/-]+$/;
+
+export function bookTrade(account,{side,symbol,quantity,price,fee,time}){
+  if (!['buy','sell'].includes(side) || !symbolFormat.test(symbol) ||
+      ![quantity,price,fee].every(Number.isSafeInteger) || quantity<=0 || price<=0 || fee<0) {
+    throw new Error('Prüfe Symbol, Stückzahl, Kurs und Gebühren.');
+  }
+  const gross = quantity * price;
+  if (!Number.isSafeInteger(gross + fee)) throw new Error('Der Orderwert ist zu hoch.');
+  const current = account.positions.find(position=>position.symbol===symbol);
+  const positions = account.positions.filter(position=>position.symbol!==symbol);
+  let cash = account.cash;
+  let realized = null;
+  if (side==='buy') {
+    const cost = gross + fee;
+    if (cost > cash) throw new Error('Das virtuelle Guthaben reicht für diesen Kauf nicht aus.');
+    cash -= cost;
+    positions.push({symbol, quantity:(current?.quantity??0)+quantity, basis:(current?.basis??0)+cost, mark:price});
+  } else {
+    if (!current || quantity>current.quantity) throw new Error('Für diesen Verkauf sind zu wenige Stücke im Übungsdepot.');
+    if (fee>gross) throw new Error('Die Gebühren übersteigen den Verkaufserlös.');
+    const basis = quantity===current.quantity ? current.basis : Math.round(current.basis*(quantity/current.quantity));
+    cash += gross-fee;
+    if (!Number.isSafeInteger(cash)) throw new Error('Der Orderwert ist zu hoch.');
+    realized = gross-fee-basis;
+    if (quantity<current.quantity) {
+      positions.push({symbol,quantity:current.quantity-quantity,basis:current.basis-basis,mark:price});
+    }
+  }
+  positions.sort((first,second)=>first.symbol.localeCompare(second.symbol));
+  return {cash,positions,trades:[{side,symbol,quantity,price,fee,time,realized},...account.trades]};
+}
+
+function row(values){
+  const tr = document.createElement('tr');
+  for(const value of values){
+    const td = document.createElement('td');
+    td.textContent = value;
+    tr.append(td);
+  }
+  return tr;
+}
+
+function readAccount(storage){
+  const raw = storage.getItem(storageKey);
+  return raw ? JSON.parse(raw) : newAccount();
+}
+
+export function paperTradingBackup(){
+  return readAccount(localStorage);
+}
+
+function mount(root){
+  const find = (selector) => root.querySelector(selector);
+  const order = find('#paperOrder');
+  const valuation = find('#paperValuation');
+  const status = find('#paperStatus');
+  const chart = find('#paperChart');
+  const chartSymbol = order.elements.symbol;
+  let activeSymbol;
+
+  function showChart() {
+    const symbol = chartSymbol.value.trim().toUpperCase();
+    if (!symbolFormat.test(symbol)) {
+      chartSymbol.setCustomValidity('Gib Börse und Symbol ein, zum Beispiel XETR:SAP.');
+      chartSymbol.reportValidity();
+      return;
+    }
+    chartSymbol.value = symbol;
+    find('#paperChartTitle').textContent = 'Kurschart · ' + symbol;
+    const link = find('#paperChartLink');
+    link.href = 'https://de.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol);
+    if (activeSymbol === symbol) return;
+    activeSymbol = symbol;
+
+    const container = document.createElement('div');
+    container.className = 'tradingview-widget-container';
+    const widget = document.createElement('div');
+    widget.className = 'tradingview-widget-container__widget';
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.async = true;
+    script.textContent = JSON.stringify({
+      autosize: true, symbol, interval: 'D', timezone: 'Europe/Berlin',
+      theme: 'dark', style: '1', locale: 'de_DE', allow_symbol_change: false
+    });
+    const chartStatus = find('#paperChartStatus');
+    chartStatus.textContent = '';
+    script.addEventListener('error', () => {
+      if (chart.firstElementChild !== container) return;
+      activeSymbol = undefined;
+      chartStatus.textContent = 'Der eingebettete Chart konnte nicht geladen werden. Der TradingView-Link bleibt verfügbar.';
+    });
+    container.append(widget, script);
+    chart.replaceChildren(container);
+  }
+
+  chartSymbol.addEventListener('input', () => chartSymbol.setCustomValidity(''));
+  find('#paperShowChart').addEventListener('click', showChart);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (!activeSymbol && symbolFormat.test(chartSymbol.value.trim().toUpperCase())) showChart();
+    });
+    observer.observe(chart);
+  } else {
+    showChart();
+  }
+  let account = newAccount();
+  let available = true;
+  try {
+    account = readAccount(localStorage);
+  } catch {
+    available = false;
+    status.textContent = 'Das Übungsdepot konnte nicht geladen werden.';
+  }
+
+  function render(){
+    const total = account.positions.reduce((sum,position)=>sum+position.mark*position.quantity,0);
+    const realized = account.trades.reduce((sum,trade)=>sum+(trade.realized??0),0);
+    find('#paperCash').textContent = money(account.cash);
+    find('#paperValue').textContent = money(account.cash+total);
+    find('#paperRealized').textContent = money(realized);
+
+    const symbolSelect = valuation.elements.symbol;
+    const selected = symbolSelect.value;
+    symbolSelect.replaceChildren(...account.positions.map(({symbol})=>new Option(symbol,symbol)));
+    if (account.positions.some(({symbol})=>symbol===selected)) symbolSelect.value=selected;
+    valuation.hidden = !account.positions.length;
+    find('#paperNoPositions').hidden = !!account.positions.length;
+
+    const positions = account.positions.map(({symbol,quantity,basis,mark})=>
+      row([symbol,quantity,money(basis),money(mark),money(mark*quantity),money(mark*quantity-basis)]));
+    find('#paperPositions').replaceChildren(...positions);
+    find('#paperNoTrades').hidden = !!account.trades.length;
+    const trades = account.trades.map(({time,side,symbol,quantity,price,fee,realized})=>
+      row([new Date(time).toLocaleString('de-DE'),side==='buy'?'Kauf':'Verkauf',symbol,quantity,money(price),money(fee),realized===null?'–':money(realized)]));
+    find('#paperTrades').replaceChildren(...trades);
+  }
+
+  function update(transform,message){
+    if (!available) return;
+    try {
+      // Read the latest transaction history before applying a change from this tab.
+      const next = transform(readAccount(localStorage));
+      localStorage.setItem(storageKey,JSON.stringify(next));
+      account = next;
+      render();
+      status.textContent = message;
+    } catch (error) {
+      status.textContent = error instanceof DOMException ? 'Das Übungsdepot konnte nicht gespeichert werden.' : error.message;
+    }
+  }
+
+  order.addEventListener('submit',event=>{
+    event.preventDefault();
+    const {side,symbol,quantity,price,fee} = order.elements;
+    showChart();
+    update(latest=>bookTrade(latest,{
+      side:side.value,symbol:symbol.value.trim().toUpperCase(),quantity:quantity.valueAsNumber,
+      price:Math.round(price.valueAsNumber*100),fee:Math.round(fee.valueAsNumber*100),
+      time:new Date().toISOString()
+    }),side.value==='buy'?'Virtueller Kauf gebucht.':'Virtueller Verkauf gebucht.');
+  });
+
+  valuation.addEventListener('submit',event=>{
+    event.preventDefault();
+    const {symbol,price} = valuation.elements;
+    update(latest=>{
+      const mark = Math.round(price.valueAsNumber*100);
+      const position = latest.positions.find(item=>item.symbol===symbol.value);
+      if (!position || mark<0 || !Number.isSafeInteger(mark*position.quantity)) {
+        throw new Error('Prüfe die Position und den Bewertungskurs.');
+      }
+      return {...latest,positions:latest.positions.map(item=>item===position?{...item,mark}:item)};
+    },'Bewertungskurs aktualisiert.');
+  });
+
+  window.addEventListener('storage',event=>{
+    if (event.key!==storageKey) return;
+    try {
+      account=readAccount(localStorage);
+      render();
+    } catch {
+      status.textContent='Das aktualisierte Übungsdepot konnte nicht geladen werden.';
+    }
+  });
+  render();
+}
+if (typeof document!=='undefined') {
+  const root=document.getElementById('paper-trading');
+  if (root) mount(root);
+  document.getElementById('backup')?.addEventListener('investiq:backup',event=>{
+    try { event.detail.paperTrading=paperTradingBackup(); } catch {}
+  });
+}
+</script>
+<script>
+function selectForChart(symbol,statusId){
+  $('symbol').value=symbol;
+  $(statusId).textContent=symbol+' ausgewählt. Öffne oben die Kursanalyse.';
+}
+const topicLinks = [...document.querySelectorAll('.site-header nav a')];
+const topics = new Set(topicLinks.map(link => link.hash.slice(1)));
+function showTopic(){
+  const requested = location.hash.slice(1);
+  const topic = topics.has(requested) ? requested : 'home';
+  for (const section of document.querySelectorAll('main > section')) {
+    section.hidden = section.id !== topic;
+  }
+  document.documentElement.classList.toggle('home-view',topic === 'home');
+  $('siteDisclaimer').hidden = topic === 'home';
+  if(topic === 'chart')chart($('symbol').value);
+  for (const link of topicLinks) {
+    if (link.hash === '#' + topic) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  document.querySelector('.site-header a[aria-current="page"]')?.scrollIntoView({
+    block:'nearest',inline:'nearest'
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showTopic);
+showTopic();
+
+const featuredStocks = [
+  ['Apple','NASDAQ:AAPL'],['NVIDIA','NASDAQ:NVDA'],['Microsoft','NASDAQ:MSFT'],
+  ['Amazon','NASDAQ:AMZN'],['Tesla','NASDAQ:TSLA'],['SAP','XETR:SAP'],
+  ['Shell','LSE:SHEL'],['Toyota','TSE:7203'],['Tencent','HKEX:700']
+];
+for (const [name,symbol] of featuredStocks) {
+  const link=button(name,()=>selectForChart(symbol,'marketChartSelection'));
+  const code=document.createElement('small');
+  code.textContent=symbol.split(':')[1];
+  link.append(code);
+  $('featuredStocks').append(link);
+}
+</script>
+</body></html>
